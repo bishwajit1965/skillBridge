@@ -8,7 +8,14 @@ import {
   getCourseByIdService,
   updateCourseService,
   deleteCourseService,
+  updateCourseStatusService,
+  getAllCoursesService,
 } from "./course.service.js";
+import { COURSE_STATUS_VALUES } from "../../constants/course.js";
+
+const adminStatusSchema = z.object({
+  status: z.enum(COURSE_STATUS_VALUES),
+});
 
 const handleError = (res: Response, error: unknown) => {
   const message =
@@ -144,6 +151,46 @@ export const deleteCourse = async (req: Request, res: Response) => {
       message: "Course deleted successfully",
     });
   } catch (error) {
+    handleError(res, error);
+  }
+};
+
+// Admin: Get all courses
+export const getAllCourses = async (_req: Request, res: Response) => {
+  try {
+    const courses = await getAllCoursesService();
+
+    res.status(200).json({
+      success: true,
+      data: courses,
+    });
+  } catch (error) {
+    handleError(res, error);
+  }
+};
+
+// Admin: Update course status
+export const updateCourseStatus = async (req: Request, res: Response) => {
+  try {
+    const { status } = adminStatusSchema.parse(req.body);
+
+    const course = await updateCourseStatusService(getCourseId(req), status);
+
+    res.status(200).json({
+      success: true,
+      message: `Course status changed to ${status}`,
+      data: course,
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid course status",
+        errors: error.issues,
+      });
+      return;
+    }
+
     handleError(res, error);
   }
 };

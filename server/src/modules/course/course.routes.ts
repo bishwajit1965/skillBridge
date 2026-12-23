@@ -6,6 +6,8 @@ import {
   getCourseById,
   updateCourse,
   deleteCourse,
+  getAllCourses,
+  updateCourseStatus,
 } from "./course.controller.js";
 import { authenticate } from "../../middlewares/auth.middleware.js";
 import { authorize } from "../../middlewares/role.middleware.js";
@@ -17,6 +19,21 @@ const router = Router();
 router.get("/", getPublishedCourses);
 
 router.get("/:id", getCourseById);
+
+// Admin-only routes
+router.get(
+  "/admin/all",
+  authenticate,
+  authorize(USER_ROLES.ADMIN),
+  getAllCourses,
+);
+
+router.patch(
+  "/admin/:id/status",
+  authenticate,
+  authorize(USER_ROLES.ADMIN),
+  updateCourseStatus,
+);
 
 // Instructor-only routes
 router.post("/", authenticate, authorize(USER_ROLES.INSTRUCTOR), createCourse);
