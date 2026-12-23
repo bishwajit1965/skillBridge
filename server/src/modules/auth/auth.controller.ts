@@ -149,3 +149,22 @@ export const refreshAccessToken = (req: Request, res: Response): void => {
     });
   }
 };
+
+export const getCurrentUser = (req: Request, res: Response): void => {
+  if (!req.user) {
+    res.status(401).json({
+      success: false,
+      message: "Authentication required",
+    });
+    return;
+  }
+
+  res.status(200).json({
+    success: true,
+    message: "Current user retrieved successfully",
+    data: {
+      userId: req.user.userId,
+      role: req.user.role,
+    },
+  });
+};

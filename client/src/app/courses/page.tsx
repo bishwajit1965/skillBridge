@@ -1,6 +1,6 @@
 "use client";
 
-import { LucideEye, LucideGraduationCap } from "lucide-react";
+import { LucideEye } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -50,23 +50,6 @@ export default function CoursesPage() {
 
   return (
     <main className="min-h-screen bg-gray-50">
-      <header className="border-b border-gray-300 bg-white sticky top-0">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="lg:text-2xl text-lg font-extrabold text-indigo-600 flex item-center gap-x-2 uppercase tracking-[0.2rem]"
-          >
-            <LucideGraduationCap size={30} /> Skill Bridge
-          </Link>
-          <Link
-            href="/"
-            className="text-sm font-medium text-gray-600 hover:text-indigo-600"
-          >
-            Home
-          </Link>
-        </nav>
-      </header>
-
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-10">
           <p className="font-semibold text-indigo-600">OUR COURSES</p>

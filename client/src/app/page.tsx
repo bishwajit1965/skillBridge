@@ -4,34 +4,6 @@ import Link from "next/link";
 export default function Home() {
   return (
     <main className="flex-1">
-      {/* Navigation */}
-      <header className="border-b border-gray-100 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="lg:text-2xl text-lg font-extrabold text-indigo-600 flex item-center gap-x-2 uppercase tracking-[0.2rem]"
-          >
-            <LucideGraduationCap size={30} /> Skill Bridge
-          </Link>
-
-          <div className="hidden items-center gap-8 text-sm font-medium text-gray-600 md:flex">
-            <Link href="/courses" className="hover:text-indigo-600">
-              Explore Courses
-            </Link>
-            <Link href="/login" className="hover:text-indigo-600">
-              Sign In
-            </Link>
-          </div>
-
-          <Link
-            href="/register"
-            className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
-          >
-            Get Started
-          </Link>
-        </nav>
-      </header>
-
       {/* Hero */}
       <section className="bg-linear-to-br from-indigo-50 via-white to-blue-50">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:py-32">
@@ -181,19 +153,20 @@ export default function Home() {
         <p className="mx-auto mt-4 max-w-xl text-indigo-100">
           Join SkillBridge and take the next step toward your goals.
         </p>
-        <div className="lg:flex items-center justify-center gap-x-4">
+        <div className="lg:flex grid gap-4 items-center justify-center gap-x-4 mt-8">
           <Link
             href="/courses"
-            className="mt-8 rounded-lg bg-white px-7 py-3.5 font-semibold text-indigo-700 transition hover:bg-indigo-50 flex items-center gap-x-2 tracking-[0.2rem] uppercase"
+            className="rounded-lg bg-white px-7 py-3.5 font-semibold text-indigo-700 transition hover:bg-indigo-50 flex items-center gap-x-2 tracking-[0.2rem] uppercase"
           >
             <LucideGraduationCap size={25} /> Browse Courses →
           </Link>
 
           <Link
             href="/dashboard/student"
-            className="mt-8 rounded-lg bg-orange-500 px-7 py-3.5 font-semibold text-white transition hover:bg-indigo-500 hover:text-white flex items-center gap-x-2 tracking-[0.2rem] uppercase"
+            className="rounded-lg bg-orange-500 px-4 py-3 font-semibold text-white transition hover:bg-indigo-500 hover:text-white flex items-center gap-x-2 tracking-[0.2rem] uppercase"
           >
-            <LucideCog size={25} /> Dashboard →
+            <LucideCog size={25} />
+            Student Dashboard →
           </Link>
         </div>
       </section>

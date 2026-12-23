@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  LucideGraduationCap,
-  LucideListCheck,
-  LucideLoader,
-} from "lucide-react";
+import { LucideListCheck, LucideLoader } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -119,42 +115,6 @@ export default function CourseDetailsClientPage({ id }: { id: string }) {
     }
   };
 
-  //   const handleEnroll = async () => {
-  //     setEnrolling(true);
-  //     setEnrollMessage("");
-
-  //     try {
-  //       const response = await fetch(`${API_URL}/enrollments`, {
-  //         method: "POST",
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //         credentials: "include",
-  //         body: JSON.stringify({
-  //           courseId: course?._id,
-  //         }),
-  //       });
-
-  //       const result = await response.json();
-
-  //       if (!response.ok || !result.success) {
-  //         throw new Error(result.message || "Enrollment failed.");
-  //       }
-
-  //       setEnrollMessage(
-  //         course?.price === 0
-  //           ? "Successfully enrolled in this course!"
-  //           : "Enrollment created. Proceed to payment.",
-  //       );
-  //     } catch (err) {
-  //       setEnrollMessage(
-  //         err instanceof Error ? err.message : "Something went wrong.",
-  //       );
-  //     } finally {
-  //       setEnrolling(false);
-  //     }
-  //   };
-
   if (loading) {
     return <p className="p-12 text-center">Loading course details...</p>;
   }
@@ -172,23 +132,6 @@ export default function CourseDetailsClientPage({ id }: { id: string }) {
 
   return (
     <main className="min-h-screen bg-gray-50">
-      <header className="border-b border-gray-300 bg-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <Link
-            href="/"
-            className="lg:text-2xl text-lg font-extrabold text-indigo-600 flex item-center gap-x-2 uppercase tracking-[0.2rem]"
-          >
-            <LucideGraduationCap size={30} /> Skill Bridge
-          </Link>
-          <Link
-            href="/courses"
-            className="text-sm font-medium text-gray-600 hover:text-indigo-600"
-          >
-            All Courses
-          </Link>
-        </nav>
-      </header>
-
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <span className="rounded-full bg-indigo-100 px-4 py-2 text-sm font-semibold text-indigo-700">

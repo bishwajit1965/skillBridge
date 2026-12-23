@@ -88,3 +88,30 @@ export const deleteCourseService = async (
 
   return course;
 };
+
+export const getAllCoursesService = async () => {
+  return await Course.find()
+    .populate("instructor", "name email")
+    .sort({ createdAt: -1 });
+};
+
+export const updateCourseStatusService = async (
+  courseId: string,
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED",
+) => {
+  if (!mongoose.Types.ObjectId.isValid(courseId)) {
+    throw new Error("Invalid course ID");
+  }
+
+  const course = await Course.findByIdAndUpdate(
+    courseId,
+    { $set: { status } },
+    { returnDocument: "after", runValidators: true },
+  );
+
+  if (!course) {
+    throw new Error("Course not found");
+  }
+
+  return course;
+};
