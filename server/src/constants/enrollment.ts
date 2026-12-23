@@ -1,0 +1,10 @@
+export const ENROLLMENT_STATUSES = {
+  PENDING_PAYMENT: "PENDING_PAYMENT",
+  ENROLLED: "ENROLLED",
+  CANCELLED: "CANCELLED",
+} as const;
+
+export type EnrollmentStatus =
+  (typeof ENROLLMENT_STATUSES)[keyof typeof ENROLLMENT_STATUSES];
+
+export const ENROLLMENT_STATUS_VALUES = Object.values(ENROLLMENT_STATUSES);

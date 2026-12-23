@@ -1,0 +1,151 @@
+import type { Request, Response } from "express";
+import { loginSchema, registerSchema } from "./auth.validation.js";
+import { loginUserService, registerUserService } from "./auth.service.js";
+import { authConfig } from "../../config/auth.js";
+import { generateAccessToken } from "../../utils/token.js";
+import jwt from "jsonwebtoken";
+
+export const registerUser = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  try {
+    const validation = registerSchema.safeParse(req.body);
+
+    if (!validation.success) {
+      res.status(400).json({
+        success: false,
+        message: "Validation failed",
+        errors: validation.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const user = await registerUserService(validation.data);
+
+    res.status(201).json({
+      success: true,
+      message: "Registration successful",
+      data: user,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Registration failed";
+
+    res.status(message.includes("already exists") ? 409 : 500).json({
+      success: false,
+      message,
+    });
+  }
+};
+
+export const loginUser = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const validation = loginSchema.safeParse(req.body);
+
+    if (!validation.success) {
+      res.status(400).json({
+        success: false,
+        message: "Validation failed",
+        errors: validation.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await loginUserService(validation.data);
+
+    res.cookie("accessToken", result.accessToken, {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      maxAge: 15 * 60 * 1000,
+    });
+
+    res.cookie("refreshToken", result.refreshToken, {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Login successful",
+      data: {
+        user: result.user,
+      },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Login failed";
+
+    res.status(message === "Invalid email or password" ? 401 : 500).json({
+      success: false,
+      message,
+    });
+  }
+};
+
+export const logoutUser = (_req: Request, res: Response): void => {
+  res.clearCookie("accessToken", {
+    httpOnly: true,
+    secure: authConfig.isProduction,
+    sameSite: "lax",
+  });
+
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: authConfig.isProduction,
+    sameSite: "lax",
+  });
+
+  res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
+};
+
+export const refreshAccessToken = (req: Request, res: Response): void => {
+  try {
+    const refreshToken = req.cookies?.refreshToken;
+
+    if (!refreshToken) {
+      res.status(401).json({
+        success: false,
+        message: "Refresh token required",
+      });
+      return;
+    }
+
+    const decoded = jwt.verify(refreshToken, authConfig.refreshTokenSecret);
+
+    if (typeof decoded === "string" || !decoded.userId || !decoded.role) {
+      res.status(401).json({
+        success: false,
+        message: "Invalid refresh token",
+      });
+      return;
+    }
+
+    const accessToken = generateAccessToken({
+      userId: decoded.userId,
+      role: decoded.role,
+    });
+
+    res.cookie("accessToken", accessToken, {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      maxAge: 15 * 60 * 1000,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Access token refreshed",
+    });
+  } catch {
+    res.status(401).json({
+      success: false,
+      message: "Invalid or expired refresh token",
+    });
+  }
+};
