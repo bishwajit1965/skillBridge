@@ -10,6 +10,7 @@ import {
 import { authConfig } from "../../config/auth.js";
 import { generateAccessToken } from "../../utils/token.js";
 import jwt from "jsonwebtoken";
+const cookieSameSite = authConfig.isProduction ? "none" : "lax";
 
 export const registerUser = async (
   req: Request,
@@ -63,14 +64,14 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
     res.cookie("accessToken", result.accessToken, {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       maxAge: 15 * 60 * 1000,
     });
 
     res.cookie("refreshToken", result.refreshToken, {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -95,13 +96,13 @@ export const logoutUser = (_req: Request, res: Response): void => {
   res.clearCookie("accessToken", {
     httpOnly: true,
     secure: authConfig.isProduction,
-    sameSite: "lax",
+    sameSite: cookieSameSite,
   });
 
   res.clearCookie("refreshToken", {
     httpOnly: true,
     secure: authConfig.isProduction,
-    sameSite: "lax",
+    sameSite: cookieSameSite,
   });
 
   res.status(200).json({
@@ -140,7 +141,7 @@ export const refreshAccessToken = (req: Request, res: Response): void => {
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       maxAge: 15 * 60 * 1000,
     });
 
@@ -185,7 +186,7 @@ export const googleAuth = (req: Request, res: Response): void => {
     res.cookie("googleOAuthState", state, {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       maxAge: 10 * 60 * 1000,
       path: "/",
     });
@@ -222,7 +223,7 @@ export const googleAuthCallback = async (
       res.clearCookie("googleOAuthState", {
         httpOnly: true,
         secure: authConfig.isProduction,
-        sameSite: "lax",
+        sameSite: cookieSameSite,
         path: "/",
       });
 
@@ -235,7 +236,7 @@ export const googleAuthCallback = async (
     res.cookie("accessToken", result.accessToken, {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       maxAge: 15 * 60 * 1000,
       path: "/",
     });
@@ -243,7 +244,7 @@ export const googleAuthCallback = async (
     res.cookie("refreshToken", result.refreshToken, {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       maxAge: 7 * 24 * 60 * 60 * 1000,
       path: "/",
     });
@@ -251,7 +252,7 @@ export const googleAuthCallback = async (
     res.clearCookie("googleOAuthState", {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       path: "/",
     });
 
@@ -262,7 +263,7 @@ export const googleAuthCallback = async (
     res.clearCookie("googleOAuthState", {
       httpOnly: true,
       secure: authConfig.isProduction,
-      sameSite: "lax",
+      sameSite: cookieSameSite,
       path: "/",
     });
 
