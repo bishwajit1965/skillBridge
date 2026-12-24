@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import CourseDetailsClient from "./CourseDetailsClient";
+export const instant = false;
 
 async function CourseDetailsContent({
   params,
