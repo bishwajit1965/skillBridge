@@ -1,5 +1,4 @@
-﻿# skillBridge
-# SkillBridge — Online Learning & Course Management Platform
+﻿# SkillBridge — Online Learning & Course Management Platform
 
 **SkillBridge** is a full-stack online learning platform where students can discover courses, enroll in free or paid courses, make online payments, and access course content. Instructors can create and manage courses, while administrators oversee the platform.
 
@@ -28,6 +27,7 @@ Each role has its own dashboard and access permissions.
 ## Key Features
 
 ### Authentication & Authorization
+
 - Email and password registration and login.
 - Google OAuth authentication.
 - JWT-based authentication.
@@ -36,6 +36,7 @@ Each role has its own dashboard and access permissions.
 - Separate role-specific dashboards.
 
 ### Course Management
+
 - Instructors can create and manage courses.
 - Courses include descriptions, categories, difficulty levels, language, duration, and pricing.
 - Support for free and paid courses.
@@ -43,6 +44,7 @@ Each role has its own dashboard and access permissions.
 - Course details and learning content are available through the course interface.
 
 ### Enrollment
+
 - Students can enroll in available courses.
 - Enrollment records are stored in MongoDB.
 - Duplicate enrollment protection prevents repeated enrollment in the same course.
@@ -50,6 +52,7 @@ Each role has its own dashboard and access permissions.
 - Enrolled students can access their course content according to enrollment and payment status.
 
 ### Online Payment
+
 - Integrated **SSLCommerz Sandbox** for online payments.
 - Students can pay for paid courses through the payment gateway.
 - Payment information is stored in MongoDB.
@@ -58,6 +61,7 @@ Each role has its own dashboard and access permissions.
 - Successful payments are associated with the corresponding course enrollment.
 
 ### Dashboards
+
 - Separate dashboards for Admin, Instructor, and Student.
 - Role-specific navigation and functionality.
 - Instructors manage their courses and view enrollment information.
@@ -154,6 +158,7 @@ Create a `.env.local` file in the client directory and configure the frontend en
 Configure the actual variable names used by the application.
 
 **Backend configuration should include:**
+
 - MongoDB connection string.
 - JWT secret and token configuration.
 - Google OAuth client credentials.
@@ -162,6 +167,7 @@ Configure the actual variable names used by the application.
 - Backend/server port and other required application settings.
 
 **Frontend configuration should include:**
+
 - Backend API base URL.
 - Google OAuth client configuration, if required by the frontend implementation.
 
@@ -248,7 +254,7 @@ Potential improvements include:
 
 ## Author
 
-**Bishwajit Paul**
+### Bishwajit Paul
 
 Full-Stack Developer
 
