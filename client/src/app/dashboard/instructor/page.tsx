@@ -12,6 +12,7 @@ import {
   X,
   LucideLoader,
   LucideEdit,
+  LucideHome,
 } from "lucide-react";
 
 const API_URL =
@@ -209,7 +210,7 @@ export default function InstructorDashboard() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-indigo-600">
+            <p className="text-sm font-semibold text-indigo-600 tracking-[0.2rem]">
               SKILLBRIDGE INSTRUCTOR
             </p>
             <h1 className="mt-2 text-3xl font-bold text-slate-900">
@@ -221,6 +222,12 @@ export default function InstructorDashboard() {
           </div>
 
           <div className="flex gap-3">
+            <Link
+              href="/"
+              className="text-indigo-600 text-lg hover:underline flex items-center gap-x-2"
+            >
+              <LucideHome size={18} /> Home →
+            </Link>
             <button
               onClick={() => {
                 setLoading(true);

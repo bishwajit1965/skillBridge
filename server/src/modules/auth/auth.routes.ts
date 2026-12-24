@@ -1,6 +1,8 @@
 import { Router } from "express";
 import {
   getCurrentUser,
+  googleAuth,
+  googleAuthCallback,
   loginUser,
   logoutUser,
   refreshAccessToken,
@@ -19,5 +21,9 @@ router.post("/logout", logoutUser);
 router.post("/refresh", refreshAccessToken);
 
 router.get("/me", authenticate, getCurrentUser);
+
+router.get("/google", googleAuth);
+
+router.get("/google/callback", googleAuthCallback);
 
 export const authRoutes = router;

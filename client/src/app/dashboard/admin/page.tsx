@@ -9,7 +9,9 @@ import {
   Archive,
   Eye,
   LoaderCircle,
+  LucideHome,
 } from "lucide-react";
+import Link from "next/link";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
@@ -122,9 +124,9 @@ export default function AdminDashboard() {
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold text-indigo-600">
-              SKILLBRIDGE ADMINISTRATION
+          <div className="max-w-7xl">
+            <p className="text-sm font-semibold text-indigo-600  flex items-center justify-between lg:w-full tracking-[0.2rem]">
+              SKILLBRIDGE ADMINISTRATION{" "}
             </p>
             <h1 className="mt-2 text-3xl font-bold text-slate-900">
               Admin Dashboard
@@ -133,17 +135,24 @@ export default function AdminDashboard() {
               Monitor courses and manage publication status.
             </p>
           </div>
-
-          <button
-            onClick={() => {
-              setLoading(true);
-              void fetchCourses();
-            }}
-            className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium hover:bg-slate-100"
-          >
-            <RefreshCw size={17} />
-            Refresh
-          </button>
+          <div className="flex items-center gap-x-2">
+            <Link
+              href="/"
+              className="text-indigo-600 text-lg hover:underline flex items-center gap-x-2"
+            >
+              <LucideHome size={18} /> Home →
+            </Link>
+            <button
+              onClick={() => {
+                setLoading(true);
+                void fetchCourses();
+              }}
+              className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium hover:bg-slate-100"
+            >
+              <RefreshCw size={17} />
+              Refresh
+            </button>
+          </div>
         </div>
 
         {/* Statistics */}

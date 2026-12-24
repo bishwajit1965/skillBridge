@@ -1,13 +1,16 @@
+// Next.js (App Router)
 "use client";
 
-import { LucideEye } from "lucide-react";
+import { LucideEye, LucideHome } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 interface Course {
   _id: string;
   title: string;
   description: string;
+  thumbnail?: string;
   category: string;
   level: string;
   language: string;
@@ -52,9 +55,17 @@ export default function CoursesPage() {
     <main className="min-h-screen bg-gray-50">
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-10">
-          <p className="font-semibold text-indigo-600">OUR COURSES</p>
-          <h1 className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">
-            Explore Courses
+          <p className="font-semibold text-indigo-600 flex items-center justify-between">
+            OUR COURSES{" "}
+            <Link
+              href="/"
+              className="text-indigo-600 text-lg hover:underline flex items-center gap-x-2"
+            >
+              <LucideHome size={18} /> Home →
+            </Link>
+          </p>
+          <h1 className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl ">
+            Explore Courses{" "}
           </h1>
           <p className="mt-3 text-gray-600">
             Discover courses and develop skills for your future.
@@ -89,8 +100,21 @@ export default function CoursesPage() {
                   key={course._id}
                   className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className="flex h-36 items-center justify-center bg-linear-to-br from-indigo-100 to-blue-100">
-                    <span className="text-5xl">📚</span>
+                  <div className="relative h-48 overflow-hidden bg-indigo-50">
+                    {course.thumbnail ? (
+                      <Image
+                        src={course.thumbnail}
+                        alt={course.title}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition duration-300 hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center bg-linear-to-br from-indigo-100 to-blue-100">
+                        <span className="text-5xl">📚</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">

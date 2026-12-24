@@ -1,6 +1,12 @@
 import type { Request, Response } from "express";
+import { randomBytes } from "node:crypto";
 import { loginSchema, registerSchema } from "./auth.validation.js";
-import { loginUserService, registerUserService } from "./auth.service.js";
+import {
+  getGoogleAuthUrlService,
+  googleLoginService,
+  loginUserService,
+  registerUserService,
+} from "./auth.service.js";
 import { authConfig } from "../../config/auth.js";
 import { generateAccessToken } from "../../utils/token.js";
 import jwt from "jsonwebtoken";
@@ -167,4 +173,99 @@ export const getCurrentUser = (req: Request, res: Response): void => {
       role: req.user.role,
     },
   });
+};
+
+// Start Google OAuth
+export const googleAuth = (req: Request, res: Response): void => {
+  try {
+    const state = randomBytes(32).toString("hex");
+
+    const authUrl = getGoogleAuthUrlService(state);
+
+    res.cookie("googleOAuthState", state, {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      maxAge: 10 * 60 * 1000,
+      path: "/",
+    });
+
+    res.redirect(authUrl);
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Google authentication failed";
+
+    res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+};
+
+// Google OAuth callback
+export const googleAuthCallback = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+
+  try {
+    const { code, state } = req.query;
+    const savedState = req.cookies?.googleOAuthState;
+
+    if (
+      typeof code !== "string" ||
+      typeof state !== "string" ||
+      !savedState ||
+      state !== savedState
+    ) {
+      res.clearCookie("googleOAuthState", {
+        httpOnly: true,
+        secure: authConfig.isProduction,
+        sameSite: "lax",
+        path: "/",
+      });
+
+      res.redirect(`${clientUrl}/login?error=google_auth_failed`);
+      return;
+    }
+
+    const result = await googleLoginService(code);
+
+    res.cookie("accessToken", result.accessToken, {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      maxAge: 15 * 60 * 1000,
+      path: "/",
+    });
+
+    res.cookie("refreshToken", result.refreshToken, {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: "/",
+    });
+
+    res.clearCookie("googleOAuthState", {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      path: "/",
+    });
+
+    res.redirect(`${clientUrl}/?google=success`);
+  } catch (error) {
+    console.error("Google OAuth error:", error);
+
+    res.clearCookie("googleOAuthState", {
+      httpOnly: true,
+      secure: authConfig.isProduction,
+      sameSite: "lax",
+      path: "/",
+    });
+
+    res.redirect(`${clientUrl}/login?error=google_auth_failed`);
+  }
 };

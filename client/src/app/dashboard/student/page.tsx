@@ -1,6 +1,6 @@
 "use client";
 
-import { LucideGraduationCap } from "lucide-react";
+import { LucideGraduationCap, LucideHome } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -68,8 +68,19 @@ export default function StudentDashboardPage() {
 
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-12">
-      <div className="mx-auto max-w-6xl">
-        <h1 className="text-3xl font-bold text-gray-900">Student Dashboard</h1>
+      <div className="mx-auto max-w-6xl space-y-2">
+        <p className="text-sm font-semibold text-indigo-600 tracking-[0.2rem] uppercase">
+          ALL YOUR ENROLLED COURSES
+        </p>
+        <h1 className="text-3xl font-bold text-gray-900 flex items-center justify-between">
+          Student Dashboard
+          <Link
+            href="/"
+            className="text-indigo-600 text-lg hover:underline flex items-center gap-x-2"
+          >
+            <LucideHome size={18} /> Home →
+          </Link>
+        </h1>
 
         <p className="mt-2 text-gray-600">
           Welcome to your learning dashboard.
