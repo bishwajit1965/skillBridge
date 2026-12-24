@@ -208,7 +208,7 @@ export default function InstructorDashboard() {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-8 lg:flex grid flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-indigo-600 tracking-[0.2rem]">
               SKILLBRIDGE INSTRUCTOR
@@ -221,7 +221,7 @@ export default function InstructorDashboard() {
             </p>
           </div>
 
-          <div className="flex gap-3">
+          <div className="lg:flex grid gap-3">
             <Link
               href="/"
               className="text-indigo-600 text-lg hover:underline flex items-center gap-x-2"
@@ -234,7 +234,7 @@ export default function InstructorDashboard() {
                 setError("");
                 fetchCourses();
               }}
-              className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium hover:bg-slate-100"
+              className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium hover:bg-slate-100 cursor-pointer"
             >
               <RefreshCw size={17} />
               Refresh
@@ -245,7 +245,7 @@ export default function InstructorDashboard() {
                 resetForm();
                 setShowForm(true);
               }}
-              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700"
+              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700 cursor-pointer"
             >
               <Plus size={18} />
               Create Course
