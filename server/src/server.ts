@@ -10,7 +10,10 @@ dotenv.config();
 
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: [
+      "http://localhost:3000",
+      "https://skill-bridge-peach-eight.vercel.app",
+    ],
     credentials: true,
   }),
 );
