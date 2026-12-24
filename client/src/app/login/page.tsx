@@ -17,7 +17,6 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
 
   // Display Google authentication errors
@@ -70,17 +69,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleGoogleLogin = () => {
-    setGoogleLoading(true);
-    window.location.href = "http://localhost:5000/api/v1/auth/google";
-    // window.location.assign(new URL("/auth/google", API_URL).toString());
-    setError("");
-
-    // window.location.assign(`${API_URL}/auth/google`);
-    // setGoogleLoading(true);
-    // setError("");
   };
 
   return (
@@ -139,7 +127,7 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={loading || googleLoading}
+            disabled={loading}
             className="w-full rounded-lg bg-indigo-600 px-5 py-3 font-semibold cursor-pointer text-white hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-x-2"
           >
             {loading ? (
