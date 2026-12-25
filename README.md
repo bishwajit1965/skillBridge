@@ -84,12 +84,10 @@ Each role has its own dashboard and access permissions.
 
 The project uses a single Git repository containing the frontend and backend applications.
 
-```text
 SkillBridge/
 ├── client/       # Next.js frontend application
 ├── server/       # Node.js and Express backend application
 └── README.md
-```
 
 ## Application Workflow
 
@@ -130,26 +128,20 @@ The payment process is designed around server-side verification:
 
 ### 1. Clone the repository
 
-```bash
 git clone https://github.com/bishwajit1965/SkillBridge.git
 cd SkillBridge
-```
 
 ### 2. Set up the backend
 
-```bash
 cd server
 npm install
-```
 
 Create a `.env` file in the server directory and configure the required environment variables.
 
 ### 3. Set up the frontend
 
-```bash
 cd ../client
 npm install
-```
 
 Create a `.env.local` file in the client directory and configure the frontend environment variables.
 
@@ -177,17 +169,15 @@ Never commit actual secrets, passwords, OAuth credentials, or payment gateway cr
 
 Start the backend and frontend in separate terminals using the development scripts defined in their respective `package.json` files.
 
-```bash
-# Backend terminal
+**Backend terminal**
+
 cd server
 npm run dev
-```
 
-```bash
-# Frontend terminal
+**Frontend terminal**
+
 cd client
 npm run dev
-```
 
 If the package scripts use different names, follow the scripts defined in the respective `package.json` files.
 
@@ -200,19 +190,15 @@ If the package scripts use different names, follow the scripts defined in the re
 - Payment confirmation depends on backend-side gateway verification.
 - Database records are used to maintain users, courses, enrollments, and payments.
 
-**JWT storage decision:** [REPLACE WITH THE ACTUAL TOKEN STORAGE METHOD USED IN THIS PROJECT AND EXPLAIN WHY IT WAS CHOSEN.]
-
 ## Demo Accounts
 
 The following accounts represent the three application roles.
 
 | Role | Demo account |
 |---|---|
-| Admin | `webdevpro.66@gmail.com` |
-| Instructor | `bishwajit91266@gmail.com` |
-| Student | `graphic.tech.pro@gmail.com` |
-
-**Admin password:** [ADD DEMO ADMIN PASSWORD]
+| Admin | `webdevpro.66@gmail.com` (Password: B.#66129.#P) |
+| Instructor | `bishwajit91266@gmail.com` (Password: B.#66129.#P) |
+| Student | `graphic.tech.pro@gmail.com` (Password: B.#66129.#P) |
 
 For security, share demo passwords only with authorized reviewers. Do not publish production credentials or private secrets.
 
@@ -246,6 +232,7 @@ MongoDB provides a flexible document-oriented database for managing users, cours
 ## Future Improvements
 
 Potential improvements include:
+
 - Expanded payment failure, cancellation, and retry handling.
 - More detailed student payment history and administrative payment reporting.
 - Additional learning progress and analytics features.

@@ -99,12 +99,6 @@ export const getGoogleAuthUrlService = (state: string) => {
     state,
     prompt: "select_account",
   });
-  // return googleClient.generateAuthUrl({
-  //   access_type: "online",
-  //   scope: ["openid", "email", "profile"],
-  //   state,
-  //   prompt: "select_account",
-  // });
 };
 
 // Verify Google identity and authenticate user
