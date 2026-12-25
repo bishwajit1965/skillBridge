@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   cancelPayment,
   failPayment,
+  getAdminDashboard,
   initiatePayment,
   successPayment,
 } from "./payment.controller.js";
@@ -24,5 +25,12 @@ router.post("/success", successPayment);
 router.post("/fail", failPayment);
 
 router.post("/cancel", cancelPayment);
+
+router.get(
+  "/dashboard",
+  authenticate,
+  authorize(USER_ROLES.ADMIN),
+  getAdminDashboard,
+);
 
 export const paymentRoutes = router;

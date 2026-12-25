@@ -34,12 +34,52 @@ type Course = {
   };
 };
 
+type PaymentTransaction = {
+  _id: string;
+  transactionId: string;
+  amount: number;
+  status: "PENDING" | "PAID" | "FAILED" | "CANCELLED";
+  createdAt: string;
+  student?: {
+    _id: string;
+    name: string;
+    email: string;
+  };
+  enrollment?: {
+    course?: {
+      _id: string;
+      title: string;
+    };
+  };
+};
+
+type PaymentDashboardData = {
+  statistics: {
+    totalEnrolledStudents: number;
+    totalEnrollments: number;
+    totalPayments: number;
+    totalPaidAmount: number;
+  };
+  payments: PaymentTransaction[];
+};
+
 export default function AdminDashboard() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  // Payment data
+  const [paymentDashboard, setPaymentDashboard] =
+    useState<PaymentDashboardData | null>(null);
+  const [paymentLoading, setPaymentLoading] = useState(true);
+  const [paymentError, setPaymentError] = useState("");
+
+  // Search states
+  const [paymentSearch, setPaymentSearch] = useState("");
+  const [paymentStatusFilter, setPaymentStatusFilter] = useState<
+    "ALL" | PaymentTransaction["status"]
+  >("ALL");
 
   const fetchCourses = useCallback(async () => {
     try {
@@ -63,13 +103,55 @@ export default function AdminDashboard() {
     }
   }, []);
 
+  const fetchPaymentDashboard = useCallback(async () => {
+    try {
+      setPaymentError("");
+
+      const response = await fetch(`${API_URL}/payments/dashboard`, {
+        credentials: "include",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to load payment dashboard.");
+      }
+
+      setPaymentDashboard(result.data);
+    } catch (err) {
+      setPaymentError(
+        err instanceof Error ? err.message : "Something went wrong.",
+      );
+    } finally {
+      setPaymentLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       void fetchCourses();
+      void fetchPaymentDashboard();
     }, 0);
 
     return () => window.clearTimeout(timeoutId);
-  }, [fetchCourses]);
+  }, [fetchCourses, fetchPaymentDashboard]);
+
+  const filteredPayments = (paymentDashboard?.payments ?? []).filter(
+    (payment) => {
+      const search = paymentSearch.trim().toLowerCase();
+
+      const matchesSearch =
+        !search ||
+        payment.transactionId.toLowerCase().includes(search) ||
+        (payment.student?.name ?? "").toLowerCase().includes(search) ||
+        (payment.student?.email ?? "").toLowerCase().includes(search);
+
+      const matchesStatus =
+        paymentStatusFilter === "ALL" || payment.status === paymentStatusFilter;
+
+      return matchesSearch && matchesStatus;
+    },
+  );
 
   const updateCourseStatus = async (
     courseId: string,
@@ -145,7 +227,10 @@ export default function AdminDashboard() {
             <button
               onClick={() => {
                 setLoading(true);
+                setPaymentLoading(true);
+
                 void fetchCourses();
+                void fetchPaymentDashboard();
               }}
               className="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium hover:bg-slate-100"
             >
@@ -183,6 +268,179 @@ export default function AdminDashboard() {
             </p>
           </div>
         </div>
+
+        {/* Enrollment and Payment Statistics */}
+        <div className="mb-8">
+          <h2 className="mb-5 text-xl font-bold text-slate-900">
+            Enrollment & Payment Overview
+          </h2>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-gray-300 bg-white p-5">
+              <p className="text-sm text-slate-500">Enrolled Students</p>
+
+              <p className="mt-2 text-3xl font-bold text-indigo-600">
+                {paymentLoading
+                  ? "..."
+                  : (paymentDashboard?.statistics.totalEnrolledStudents ?? 0)}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-gray-300 bg-white p-5">
+              <p className="text-sm text-slate-500">Total Enrollments</p>
+
+              <p className="mt-2 text-3xl font-bold">
+                {paymentLoading
+                  ? "..."
+                  : (paymentDashboard?.statistics.totalEnrollments ?? 0)}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-gray-300 bg-white p-5">
+              <p className="text-sm text-slate-500">Total Transactions</p>
+
+              <p className="mt-2 text-3xl font-bold">
+                {paymentLoading
+                  ? "..."
+                  : (paymentDashboard?.statistics.totalPayments ?? 0)}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-gray-300 bg-white p-5">
+              <p className="text-sm text-slate-500">
+                Total Successful Payments
+              </p>
+
+              <p className="mt-2 text-3xl font-bold text-green-600">
+                {paymentLoading
+                  ? "..."
+                  : `৳${(
+                      paymentDashboard?.statistics.totalPaidAmount ?? 0
+                    ).toLocaleString("en-BD")}`}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Search control */}
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row">
+          <input
+            type="search"
+            value={paymentSearch}
+            onChange={(event) => setPaymentSearch(event.target.value)}
+            placeholder="Search by student name, email or transaction ID..."
+            className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-blue-500"
+          />
+
+          <select
+            value={paymentStatusFilter}
+            onChange={(event) =>
+              setPaymentStatusFilter(
+                event.target.value as "ALL" | PaymentTransaction["status"],
+              )
+            }
+            className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-blue-500"
+          >
+            <option value="ALL">All statuses</option>
+            <option value="PENDING">Pending</option>
+            <option value="PAID">Paid</option>
+            <option value="FAILED">Failed</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </div>
+
+        {/* Payment Transactions */}
+        <section className="mb-10">
+          <div className="mb-5 flex items-center justify-between">
+            <h2 className="text-xl font-bold text-slate-900">
+              Payment Transactions
+            </h2>
+
+            <span className="text-sm text-slate-500">
+              {paymentDashboard?.payments.length ?? 0} records
+            </span>
+          </div>
+
+          {paymentError && (
+            <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-700">
+              {paymentError}
+            </div>
+          )}
+
+          {paymentLoading ? (
+            <div className="rounded-xl bg-white p-8 text-center text-slate-500">
+              Loading payment transactions...
+            </div>
+          ) : filteredPayments?.length ? (
+            <div className="overflow-x-auto rounded-xl border border-gray-300 bg-white">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-100 text-slate-600">
+                  <tr>
+                    <th className="p-4">Transaction ID</th>
+                    <th className="p-4">Student</th>
+                    <th className="p-4">Course</th>
+                    <th className="p-4">Amount</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Date</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {filteredPayments.map((payment) => (
+                    <tr key={payment._id} className="border-t border-gray-300">
+                      <td className="p-4 font-medium">
+                        {payment.transactionId}
+                      </td>
+
+                      <td className="p-4">
+                        <p className="font-medium">
+                          {payment.student?.name || "Unknown"}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {payment.student?.email || "N/A"}
+                        </p>
+                      </td>
+
+                      <td className="p-4">
+                        {payment.enrollment?.course?.title || "N/A"}
+                      </td>
+
+                      <td className="p-4 font-semibold">
+                        ৳{payment.amount.toLocaleString("en-BD")}
+                      </td>
+
+                      <td className="p-4">
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                            payment.status === "PAID"
+                              ? "bg-green-100 text-green-700"
+                              : payment.status === "PENDING"
+                                ? "bg-amber-100 text-amber-700"
+                                : payment.status === "FAILED"
+                                  ? "bg-red-100 text-red-700"
+                                  : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {payment.status}
+                        </span>
+                      </td>
+
+                      <td className="p-4 whitespace-nowrap">
+                        {new Date(payment.createdAt).toLocaleDateString(
+                          "en-BD",
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="rounded-xl border bg-white p-8 text-center text-slate-500">
+              No payment transactions found.
+            </div>
+          )}
+        </section>
 
         {/* Messages */}
         {error && (
